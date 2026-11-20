@@ -1,0 +1,101 @@
+experiment,seed_talk,rank,title,speaker,talkid,similarity_score
+Experiment 1 - Title only,do schools kill creativity?,1,4 lessons in creativity,Julie Burstein,1613,0.4126367685155309
+Experiment 1 - Title only,do schools kill creativity?,2,our failing schools. enough is enough!,Geoffrey Canada,1732,0.40123263284428423
+Experiment 1 - Title only,do schools kill creativity?,3,don't kill your language,Suzanne Talhouk,1803,0.3879930311055266
+Experiment 1 - Title only,do schools kill creativity?,4,fashion and creativity,Isaac Mizrahi,396,0.38196813924255074
+Experiment 1 - Title only,do schools kill creativity?,5,is space trying to kill us?,Ron Shaneyfelt,23894,0.35627893631441004
+Experiment 1 - Title only,this is what happens when you reply to spam email,1,think your email's private? think again,Andy Yen,2204,0.257743018949031
+Experiment 1 - Title only,this is what happens when you reply to spam email,2,what happens when you lose everything,David Hoffman,282,0.2530602193369145
+Experiment 1 - Title only,this is what happens when you reply to spam email,3,what happens when we take humans out of work?,Tomer Garzberg,10572,0.2391066995804045
+Experiment 1 - Title only,this is what happens when you reply to spam email,4,what happens when you have a concussion?,Clifford Robbins,24505,0.23709870949615564
+Experiment 1 - Title only,this is what happens when you reply to spam email,5,what happens when our computers get smarter than we are?,Nick Bostrom,2243,0.20369495319229308
+Experiment 1 - Title only,your body language may shape who you are,1,how to read a dog's body language,Barbara Sherman,44387,0.5304893527367155
+Experiment 1 - Title only,your body language may shape who you are,2,own your body's data,Talithia Williams,2056,0.4198251053794758
+Experiment 1 - Title only,your body language may shape who you are,3,how algorithms shape our world,Kevin Slavin,1194,0.3710032357155536
+Experiment 1 - Title only,your body language may shape who you are,4,the language of lying,Noah Zandan,24138,0.33638577738046
+Experiment 1 - Title only,your body language may shape who you are,5,"suddenly, my body",Eve Ensler,1205,0.33571810831685583
+Experiment 1 - Title only,how great leaders inspire action,1,why we have too few women leaders,Sheryl Sandberg,1040,0.4065122328676628
+Experiment 1 - Title only,how great leaders inspire action,2,great cars are great art,Chris Bangle,5,0.3575827906166663
+Experiment 1 - Title only,how great leaders inspire action,3,biomimicry in action,Janine Benyus,614,0.3267025366289244
+Experiment 1 - Title only,how great leaders inspire action,4,how to inspire every child to be a lifelong reader,Alvin Irby,11869,0.28423715873790767
+Experiment 1 - Title only,how great leaders inspire action,5,how to turn your dissatisfaction into action,Yvonne Aki-Sawyerr,61253,0.27530395748586195
+Experiment 1 - Title only,the power of vulnerability,1,"an art made of trust, vulnerability and connection",Marina Abramović,2381,0.4989900165813502
+Experiment 1 - Title only,the power of vulnerability,2,the power of time off,Stefan Sagmeister,649,0.37331533405671524
+Experiment 1 - Title only,the power of vulnerability,3,how to understand power,Eric Liu,2751,0.33260110524227593
+Experiment 1 - Title only,the power of vulnerability,4,the power of diversity within yourself,Rebeca Hwang,16294,0.31378886965426284
+Experiment 1 - Title only,the power of vulnerability,5,the power of cartoons,Patrick Chappatte,987,0.2848301383483769
+Experiment 2 - Title + Tags,do schools kill creativity?,1,our failing schools. enough is enough!,Geoffrey Canada,1732,0.394348982775018
+Experiment 2 - Title + Tags,do schools kill creativity?,2,creative ways to get kids to thrive in school,Olympia Della Flora,36415,0.3437585550213478
+Experiment 2 - Title + Tags,do schools kill creativity?,3,kids need structure,Colin Powell,1649,0.32533922733319137
+Experiment 2 - Title + Tags,do schools kill creativity?,4,a father-daughter dance ... in prison,Angela Patton,1646,0.3149829145684866
+Experiment 2 - Title + Tags,do schools kill creativity?,5,use data to build better schools,Andreas Schleicher,1667,0.3128611069884234
+Experiment 2 - Title + Tags,this is what happens when you reply to spam email,1,comedy is translation,Chris Bliss,1365,0.28467185645809584
+Experiment 2 - Title + Tags,this is what happens when you reply to spam email,2,stumbling towards intimacy an improvised ted talk,Anthony Veneziale,48665,0.25380483158259387
+Experiment 2 - Title + Tags,this is what happens when you reply to spam email,3,silicon-based comedy,Heather Knight,1058,0.2419858626680913
+Experiment 2 - Title + Tags,this is what happens when you reply to spam email,4,are you human?,Ze Frank,2049,0.2400251835706045
+Experiment 2 - Title + Tags,this is what happens when you reply to spam email,5,why humor is key to creativity,Taika Waititi,45409,0.2324789015987403
+Experiment 2 - Title + Tags,your body language may shape who you are,1,how to read a dog's body language,Barbara Sherman,44387,0.5735859235937399
+Experiment 2 - Title + Tags,your body language may shape who you are,2,what our language habits reveal,Steven Pinker,164,0.4062414339615053
+Experiment 2 - Title + Tags,your body language may shape who you are,3,how language shapes the way we think,Lera Boroditsky,12727,0.3595527259867733
+Experiment 2 - Title + Tags,your body language may shape who you are,4,a broken body isn't a broken person,Janine Shepherd,1621,0.3563223883140357
+Experiment 2 - Title + Tags,your body language may shape who you are,5,how language transformed humanity,Mark Pagel,1203,0.35511611636235413
+Experiment 2 - Title + Tags,how great leaders inspire action,1,what it takes to be a great leader,Roselinde Torres,1930,0.2863485743896875
+Experiment 2 - Title + Tags,how great leaders inspire action,2,why good leaders make you feel safe,Simon Sinek,1998,0.2784715726681435
+Experiment 2 - Title + Tags,how great leaders inspire action,3,why you will fail to have a great career,Larry Smith,1384,0.27350175377985203
+Experiment 2 - Title + Tags,how great leaders inspire action,4,why we have too few women leaders,Sheryl Sandberg,1040,0.2732296701878809
+Experiment 2 - Title + Tags,how great leaders inspire action,5,how to break bad management habits before they reach the next generation of leaders,Elizabeth Lyle,28438,0.2633258086695487
+Experiment 2 - Title + Tags,the power of vulnerability,1,there's no shame in taking care of your mental health,Sangu Delle,2739,0.4511223278769718
+Experiment 2 - Title + Tags,the power of vulnerability,2,"an art made of trust, vulnerability and connection",Marina Abramović,2381,0.4500933568987255
+Experiment 2 - Title + Tags,the power of vulnerability,3,"depression, the secret we share",Andrew Solomon,1894,0.3800927564267314
+Experiment 2 - Title + Tags,the power of vulnerability,4,what is depression?,Helen M. Farrell,24286,0.37393812252307534
+Experiment 2 - Title + Tags,the power of vulnerability,5,mental health for all by involving all,Vikram Patel,1557,0.35692205152644374
+Experiment 3 - Title + Description + Tags,do schools kill creativity?,1,bring on the learning revolution!,Sir Ken Robinson,865,0.3451158322516553
+Experiment 3 - Title + Description + Tags,do schools kill creativity?,2,how to escape education's death valley,Sir Ken Robinson,1738,0.25427170207359484
+Experiment 3 - Title + Description + Tags,do schools kill creativity?,3,changing education paradigms,Sir Ken Robinson,1038,0.24178501731633664
+Experiment 3 - Title + Description + Tags,do schools kill creativity?,4,the child-driven education,Sugata Mitra,949,0.1440570537313486
+Experiment 3 - Title + Description + Tags,do schools kill creativity?,5,let's raise kids to be entrepreneurs,Cameron Herold,887,0.1412834127353552
+Experiment 3 - Title + Description + Tags,this is what happens when you reply to spam email,1,the agony of trying to unsubscribe,James Veitch,2577,0.15889001581148857
+Experiment 3 - Title + Description + Tags,this is what happens when you reply to spam email,2,why humor is key to creativity,Taika Waititi,45409,0.11050463813457927
+Experiment 3 - Title + Description + Tags,this is what happens when you reply to spam email,3,a funny look at the unintended consequences of technology,Chuck Nice,10807,0.11012169523538361
+Experiment 3 - Title + Description + Tags,this is what happens when you reply to spam email,4,tales of a zimbabwean comedian,Carl Joshua Ncube,57377,0.0999744793249481
+Experiment 3 - Title + Description + Tags,this is what happens when you reply to spam email,5,think your email's private? think again,Andy Yen,2204,0.09627821491712601
+Experiment 3 - Title + Description + Tags,your body language may shape who you are,1,how to read a dog's body language,Barbara Sherman,44387,0.26024079589777716
+Experiment 3 - Title + Description + Tags,your body language may shape who you are,2,3 tips to boost your confidence,Amy Adkins,24261,0.24051125004641724
+Experiment 3 - Title + Description + Tags,your body language may shape who you are,3,how to build your confidence -- and spark it in others,Brittany Packnett,41455,0.1940695348950455
+Experiment 3 - Title + Description + Tags,your body language may shape who you are,4,don't kill your language,Suzanne Talhouk,1803,0.16627622967937924
+Experiment 3 - Title + Description + Tags,your body language may shape who you are,5,how language transformed humanity,Mark Pagel,1203,0.15708748256578575
+Experiment 3 - Title + Description + Tags,how great leaders inspire action,1,why good leaders make you feel safe,Simon Sinek,1998,0.2358960399206057
+Experiment 3 - Title + Description + Tags,how great leaders inspire action,2,reflections from a lifetime fighting to end child poverty,Marian Wright Edelman,31812,0.18537697884659765
+Experiment 3 - Title + Description + Tags,how great leaders inspire action,3,what it takes to be a great leader,Roselinde Torres,1930,0.17103934436903878
+Experiment 3 - Title + Description + Tags,how great leaders inspire action,4,learning from leadership's missing manual,Fields Wicker-Miurin,692,0.1458696130915098
+Experiment 3 - Title + Description + Tags,how great leaders inspire action,5,the crisis of leadership -- and a new way forward,Halla Tómasdóttir and Bryn Freedman,37800,0.14225656190354385
+Experiment 3 - Title + Description + Tags,the power of vulnerability,1,listening to shame,Brené Brown,1391,0.23475433448409386
+Experiment 3 - Title + Description + Tags,the power of vulnerability,2,there's no shame in taking care of your mental health,Sangu Delle,2739,0.2227799538320106
+Experiment 3 - Title + Description + Tags,the power of vulnerability,3,what is depression?,Helen M. Farrell,24286,0.17379209008608248
+Experiment 3 - Title + Description + Tags,the power of vulnerability,4,"depression, the secret we share",Andrew Solomon,1894,0.15971669511555328
+Experiment 3 - Title + Description + Tags,the power of vulnerability,5,the gift and power of emotional courage,Susan David,9463,0.15407637654518722
+Experiment 4 - Title + Description + Transcript + Tags,do schools kill creativity?,1,how to escape education's death valley,Sir Ken Robinson,1738,0.32346561754834013
+Experiment 4 - Title + Description + Transcript + Tags,do schools kill creativity?,2,bring on the learning revolution!,Sir Ken Robinson,865,0.3040936683280198
+Experiment 4 - Title + Description + Transcript + Tags,do schools kill creativity?,3,our failing schools. enough is enough!,Geoffrey Canada,1732,0.2646332728647293
+Experiment 4 - Title + Description + Transcript + Tags,do schools kill creativity?,4,how i stopped the taliban from shutting down my school,Sakena Yacoobi,2337,0.26456708237039944
+Experiment 4 - Title + Description + Transcript + Tags,do schools kill creativity?,5,how to run a company with almost no rules,Ricardo Semler,2182,0.2606328503767475
+Experiment 4 - Title + Description + Transcript + Tags,this is what happens when you reply to spam email,1,the agony of trying to unsubscribe,James Veitch,2577,0.2890893038137665
+Experiment 4 - Title + Description + Transcript + Tags,this is what happens when you reply to spam email,2,letting go of god,Julia Sweeney,86,0.18241704617748758
+Experiment 4 - Title + Description + Transcript + Tags,this is what happens when you reply to spam email,3,strange answers to the psychopath test,Jon Ronson,1544,0.16612198213496862
+Experiment 4 - Title + Description + Transcript + Tags,this is what happens when you reply to spam email,4,every kid needs a champion,Rita Pierson,1728,0.15979260610018758
+Experiment 4 - Title + Description + Transcript + Tags,this is what happens when you reply to spam email,5,nerdcore comedy,Ze Frank,87,0.15600021925044824
+Experiment 4 - Title + Description + Transcript + Tags,your body language may shape who you are,1,how to understand power,Eric Liu,2751,0.2565001651676142
+Experiment 4 - Title + Description + Transcript + Tags,your body language may shape who you are,2,what new power looks like,Jeremy Heimans,2121,0.25061833956587526
+Experiment 4 - Title + Description + Transcript + Tags,your body language may shape who you are,3,what does the future hold? 11 characters offer quirky answers,Sarah Jones,1989,0.23796979572622032
+Experiment 4 - Title + Description + Transcript + Tags,your body language may shape who you are,4,play! experiment! discover!,Kary Mullis,426,0.22052751132476195
+Experiment 4 - Title + Description + Transcript + Tags,your body language may shape who you are,5,how to run a company with almost no rules,Ricardo Semler,2182,0.21957743876672914
+Experiment 4 - Title + Description + Transcript + Tags,how great leaders inspire action,1,how to get your ideas to spread,Seth Godin,28,0.22688866182024164
+Experiment 4 - Title + Description + Transcript + Tags,how great leaders inspire action,2,how to find work you love,Scott Dinsmore,2332,0.21908310938648706
+Experiment 4 - Title + Description + Transcript + Tags,how great leaders inspire action,3,how to run a company with almost no rules,Ricardo Semler,2182,0.19447090553455532
+Experiment 4 - Title + Description + Transcript + Tags,how great leaders inspire action,4,how brain science will change computing,Jeff Hawkins,125,0.19071766455436562
+Experiment 4 - Title + Description + Transcript + Tags,how great leaders inspire action,5,why we make bad decisions,Dan Gilbert,420,0.190268029861944
+Experiment 4 - Title + Description + Transcript + Tags,the power of vulnerability,1,listening to shame,Brené Brown,1391,0.49696044750546403
+Experiment 4 - Title + Description + Transcript + Tags,the power of vulnerability,2,"connected, but alone?",Sherry Turkle,1409,0.2375065478898446
+Experiment 4 - Title + Description + Transcript + Tags,the power of vulnerability,3,how to find work you love,Scott Dinsmore,2332,0.23235636260689146
+Experiment 4 - Title + Description + Transcript + Tags,the power of vulnerability,4,what does the future hold? 11 characters offer quirky answers,Sarah Jones,1989,0.23108589783499894
+Experiment 4 - Title + Description + Transcript + Tags,the power of vulnerability,5,how changing your story can change your life,Lori Gottlieb,50856,0.22982707923083184

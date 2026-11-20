@@ -1,0 +1,31 @@
+seed_talk,experiment_a,experiment_b,shared_recommendations,overlap_out_of_5
+do schools kill creativity?,Experiment 1 - Title only,Experiment 2 - Title + Tags,1,1/5
+do schools kill creativity?,Experiment 1 - Title only,Experiment 3 - Title + Description + Tags,0,0/5
+do schools kill creativity?,Experiment 1 - Title only,Experiment 4 - Title + Description + Transcript + Tags,1,1/5
+do schools kill creativity?,Experiment 2 - Title + Tags,Experiment 3 - Title + Description + Tags,0,0/5
+do schools kill creativity?,Experiment 2 - Title + Tags,Experiment 4 - Title + Description + Transcript + Tags,1,1/5
+do schools kill creativity?,Experiment 3 - Title + Description + Tags,Experiment 4 - Title + Description + Transcript + Tags,2,2/5
+this is what happens when you reply to spam email,Experiment 1 - Title only,Experiment 2 - Title + Tags,0,0/5
+this is what happens when you reply to spam email,Experiment 1 - Title only,Experiment 3 - Title + Description + Tags,1,1/5
+this is what happens when you reply to spam email,Experiment 1 - Title only,Experiment 4 - Title + Description + Transcript + Tags,0,0/5
+this is what happens when you reply to spam email,Experiment 2 - Title + Tags,Experiment 3 - Title + Description + Tags,1,1/5
+this is what happens when you reply to spam email,Experiment 2 - Title + Tags,Experiment 4 - Title + Description + Transcript + Tags,0,0/5
+this is what happens when you reply to spam email,Experiment 3 - Title + Description + Tags,Experiment 4 - Title + Description + Transcript + Tags,1,1/5
+your body language may shape who you are,Experiment 1 - Title only,Experiment 2 - Title + Tags,1,1/5
+your body language may shape who you are,Experiment 1 - Title only,Experiment 3 - Title + Description + Tags,1,1/5
+your body language may shape who you are,Experiment 1 - Title only,Experiment 4 - Title + Description + Transcript + Tags,0,0/5
+your body language may shape who you are,Experiment 2 - Title + Tags,Experiment 3 - Title + Description + Tags,2,2/5
+your body language may shape who you are,Experiment 2 - Title + Tags,Experiment 4 - Title + Description + Transcript + Tags,0,0/5
+your body language may shape who you are,Experiment 3 - Title + Description + Tags,Experiment 4 - Title + Description + Transcript + Tags,0,0/5
+how great leaders inspire action,Experiment 1 - Title only,Experiment 2 - Title + Tags,1,1/5
+how great leaders inspire action,Experiment 1 - Title only,Experiment 3 - Title + Description + Tags,0,0/5
+how great leaders inspire action,Experiment 1 - Title only,Experiment 4 - Title + Description + Transcript + Tags,0,0/5
+how great leaders inspire action,Experiment 2 - Title + Tags,Experiment 3 - Title + Description + Tags,2,2/5
+how great leaders inspire action,Experiment 2 - Title + Tags,Experiment 4 - Title + Description + Transcript + Tags,0,0/5
+how great leaders inspire action,Experiment 3 - Title + Description + Tags,Experiment 4 - Title + Description + Transcript + Tags,0,0/5
+the power of vulnerability,Experiment 1 - Title only,Experiment 2 - Title + Tags,1,1/5
+the power of vulnerability,Experiment 1 - Title only,Experiment 3 - Title + Description + Tags,0,0/5
+the power of vulnerability,Experiment 1 - Title only,Experiment 4 - Title + Description + Transcript + Tags,0,0/5
+the power of vulnerability,Experiment 2 - Title + Tags,Experiment 3 - Title + Description + Tags,3,3/5
+the power of vulnerability,Experiment 2 - Title + Tags,Experiment 4 - Title + Description + Transcript + Tags,0,0/5
+the power of vulnerability,Experiment 3 - Title + Description + Tags,Experiment 4 - Title + Description + Transcript + Tags,1,1/5
