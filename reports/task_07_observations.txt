@@ -1,0 +1,28 @@
+TASK 7 – USER INTERACTION DATA: OBSERVATIONS
+
+Data source:
+TED Talk IDs and titles are selected from the cleaned TED Talks dataset.
+User IDs and interaction values are simulated, not real viewer feedback.
+
+Dataset summary:
+- Unique users: 12
+- Unique TED Talks with interactions: 24
+- Total interaction records: 168
+- Recorded ratings in matrix: 168
+- Missing user–talk ratings: 120
+
+Key observations:
+1. Each interaction record connects one user with one TED Talk.
+2. Ratings, likes/dislikes, watch history, and saved status represent user actions.
+3. The user–item matrix has users as rows, talks as columns, and ratings as values.
+4. Highest-rated talks are identified using average ratings.
+5. Most-interacted talks are identified using interaction counts.
+6. Users with more ratings provide more interaction history for preference analysis.
+7. A missing rating means no rating was recorded; it does not mean dislike.
+8. Collaborative filtering can use similar users' ratings to recommend talks not yet rated by a target user.
+
+Conclusion:
+Interaction data represents individual user preferences and is the foundation for collaborative filtering.
+
+Simulation disclosure:
+All user IDs and interaction values are simulated. TED Talk IDs and titles are selected from the cleaned TED Talks dataset.
