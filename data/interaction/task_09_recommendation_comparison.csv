@@ -1,0 +1,46 @@
+user_id,model,rank,talkid,talk_title,model_score
+user_01,content,1,355,robots will invade our lives,0.254984628216279
+user_01,content,2,8780,what's it like to be a robot?,0.23928606944567307
+user_01,content,3,1459,4 lessons from robots about being human,0.23886223323821149
+user_01,content,4,1908,robots with soul,0.22486413956222065
+user_01,content,5,1376,robots that fly ... and cooperate,0.22457482526320052
+user_01,collaborative,1,27674,the myth of sisyphus,3.764188347571621
+user_01,collaborative,2,23734,how to speed up chemical reactions and get a date,3.4951996072766
+user_01,collaborative,3,2200,5 ways to kill your dreams,3.314287356858186
+user_01,collaborative,4,23515,what happened when we tested thousands of abandoned rape kits in detroit,3.297502026060255
+user_01,collaborative,5,24260,can you solve the prisoner hat riddle?,3.0419741242252187
+user_01,hybrid,1,23515,what happened when we tested thousands of abandoned rape kits in detroit,0.3389805885361986
+user_01,hybrid,2,27674,the myth of sisyphus,0.3038362173253639
+user_01,hybrid,3,23734,how to speed up chemical reactions and get a date,0.294740808093665
+user_01,hybrid,4,2200,5 ways to kill your dreams,0.29198155604356274
+user_01,hybrid,5,2475,how megacities are changing the map of the world,0.2650942853028931
+user_02,content,1,2874,the boost students need to overcome obstacles,0.3672813373175609
+user_02,content,2,36415,creative ways to get kids to thrive in school,0.23108116100130566
+user_02,content,3,1732,our failing schools. enough is enough!,0.22017061640258134
+user_02,content,4,2156,the power of believing that you can improve,0.21644382357869577
+user_02,content,5,1734,"my story, from gangland daughter to star teacher",0.1986978941638507
+user_02,collaborative,1,9509,the future of supercomputers? a quantum chip colder than outer space,3.4833319277586483
+user_02,collaborative,2,23515,what happened when we tested thousands of abandoned rape kits in detroit,3.4425648241073357
+user_02,collaborative,3,1885,my underwater robot,3.2501229297690606
+user_02,collaborative,4,2285,the amazing story of the man who gave us modern pain relief,3.0801065134755987
+user_02,collaborative,5,53211,the unforeseen consequences of a fast-paced world,3.068689246554177
+user_02,hybrid,1,23515,what happened when we tested thousands of abandoned rape kits in detroit,0.2881007240644023
+user_02,hybrid,2,9509,the future of supercomputers? a quantum chip colder than outer space,0.2846690958797964
+user_02,hybrid,3,1885,my underwater robot,0.27500551164800097
+user_02,hybrid,4,506,scenes from my architect,0.2660517293942648
+user_02,hybrid,5,53211,the unforeseen consequences of a fast-paced world,0.26458773242777606
+user_03,content,1,11,what separates us from chimpanzees?,0.2677151275134724
+user_03,content,2,340,how humans and animals can live together,0.2585393998512104
+user_03,content,3,2695,nationalism vs. globalism the new political divide,0.25638712535019736
+user_03,content,4,1417,moral behavior in animals,0.2414906108313079
+user_03,content,5,2254,chimps have feelings and thoughts. they should also have rights,0.21020387873860447
+user_03,collaborative,1,2649,what will you tell your daughters about 2016?,3.8437857425279183
+user_03,collaborative,2,62794,this sea creature breathes through its butt,3.696580028666835
+user_03,collaborative,3,23515,what happened when we tested thousands of abandoned rape kits in detroit,3.6916533489961796
+user_03,collaborative,4,2577,the agony of trying to unsubscribe,3.467667371343231
+user_03,collaborative,5,191,the habits of happiness,3.4076994238184857
+user_03,hybrid,1,2649,what will you tell your daughters about 2016?,0.324846649341064
+user_03,hybrid,2,23515,what happened when we tested thousands of abandoned rape kits in detroit,0.308288311453769
+user_03,hybrid,3,191,the habits of happiness,0.3074437178120695
+user_03,hybrid,4,62794,this sea creature breathes through its butt,0.30628847971027556
+user_03,hybrid,5,2577,the agony of trying to unsubscribe,0.2957175853474118
