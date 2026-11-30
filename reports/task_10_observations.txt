@@ -1,0 +1,9 @@
+### Task 10: Model Evaluation and Comparison – Conclusion
+
+Three recommendation approaches, namely Content-Based Filtering, Collaborative Filtering, and Hybrid Recommendation, were evaluated using Precision@5 and Recall@5.
+
+The Collaborative Filtering model using mean-centred ratings achieved the best standalone performance, with a mean Precision@5 of 0.1333 and Recall@5 of 0.4815, identifying 6 relevant recommendations. The Content-Based model achieved zero precision and recall in the evaluated top-five recommendations. The Hybrid model with a 60:40 content-to-collaborative weight achieved a Precision@5 of 0.0222 and Recall@5 of 0.0370.
+
+Different hybrid weight combinations were also tested. The 20:80 content-to-collaborative combination achieved the highest hybrid performance, with Precision@5 of 0.1333 and Recall@5 of 0.4815. This indicates that collaborative information contributed more effectively to recommendations in the current experiment.
+
+Overall, mean-centred Collaborative Filtering was the strongest standalone approach for the evaluated dataset. However, the results are preliminary because the interaction dataset is small, simulated, and sparse. Future work should use a larger real-world dataset, improve content feature representation, and evaluate the models across additional data splits.

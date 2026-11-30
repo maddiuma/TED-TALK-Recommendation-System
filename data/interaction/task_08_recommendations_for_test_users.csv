@@ -1,16 +1,16 @@
 user_id,talkid,talk_title,predicted_rating
-user_01,27674,the myth of sisyphus,3.764188347571621
-user_01,23734,how to speed up chemical reactions and get a date,3.4951996072766
-user_01,2200,5 ways to kill your dreams,3.314287356858186
-user_01,23515,what happened when we tested thousands of abandoned rape kits in detroit,3.297502026060255
-user_01,24260,can you solve the prisoner hat riddle?,3.0419741242252187
-user_02,9509,the future of supercomputers? a quantum chip colder than outer space,3.4833319277586483
-user_02,23515,what happened when we tested thousands of abandoned rape kits in detroit,3.4425648241073357
-user_02,1885,my underwater robot,3.2501229297690606
-user_02,2285,the amazing story of the man who gave us modern pain relief,3.0801065134755987
-user_02,53211,the unforeseen consequences of a fast-paced world,3.068689246554177
-user_03,2649,what will you tell your daughters about 2016?,3.8437857425279183
-user_03,62794,this sea creature breathes through its butt,3.696580028666835
-user_03,23515,what happened when we tested thousands of abandoned rape kits in detroit,3.6916533489961796
-user_03,2577,the agony of trying to unsubscribe,3.467667371343231
-user_03,191,the habits of happiness,3.4076994238184857
+user_01,1801,"spider-man, the lion king and life on the creative edge",4.8059952389553136
+user_01,27674,the myth of sisyphus,4.263988717569681
+user_01,24260,can you solve the prisoner hat riddle?,4.201519922511136
+user_01,23734,how to speed up chemical reactions and get a date,3.9074489107777066
+user_01,23735,how do pain relievers work?,3.3166291528659504
+user_02,24260,can you solve the prisoner hat riddle?,4.642857142857143
+user_02,506,scenes from my architect,3.8981733805361123
+user_02,2475,how megacities are changing the map of the world,3.868170043342737
+user_02,9509,the future of supercomputers? a quantum chip colder than outer space,3.585365905699497
+user_02,1885,my underwater robot,3.1253281964151434
+user_03,23515,what happened when we tested thousands of abandoned rape kits in detroit,4.357142857142857
+user_03,24260,can you solve the prisoner hat riddle?,3.944067716259693
+user_03,62794,this sea creature breathes through its butt,3.4679823446991778
+user_03,2285,the amazing story of the man who gave us modern pain relief,3.282250111781591
+user_03,2649,what will you tell your daughters about 2016?,2.8291405912975924
