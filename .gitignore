@@ -1,1 +1,51 @@
-data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Test and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editor and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+*.tmp
+# Local backups and duplicate files
+*.zip
+.gitignore.task11
+README_TASK11.md
+requirements-task11.txt
+
+# Raw source datasets
+data/raw/
+# Ignore large datasets
+data/raw/
+data/processed/ted_talks_cleaned.csv
+
+# Keep the selected dataset
+!data/processed/ted_talks_selected.csv
+
+# Keep runtime interaction dataset
+!data/interaction/user_interactions.csv
