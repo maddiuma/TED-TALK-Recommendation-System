@@ -1,60 +1,69 @@
-# Task 11–12 Completion Status
+# Task 11â€“12 Completion Status
 
-## Task 11 — Streamlit UI and model integration
+**Status updated:** 2026-12-02
+**Repository branch:** `uma`
+**Latest confirmed pushed commit:** `8db693e`
 
-| Mentor requirement | Status | Notes |
-|---|---|---|
-| Set up Streamlit application | Implemented in source | `app.py`; dependency declared in `requirements.txt` |
-| Home page introducing the system | Implemented in source | TED Talks branding and recommendation feed |
-| Select or search TED Talks | Implemented in source | Search field and content-based seed selector |
-| Select interests or provide ratings | Implemented in source | Multi-interest selector; session talk ratings |
-| Connect to hybrid model | Implemented | Signed-in account interests and highest-rated talk seed the content component; research collaborative data remains simulated |
-| Display recommended talks and details | Implemented in source | Talk cards show title, speaker, tags, duration and watch link where available |
-| Option for content or user-preference recommendations | Implemented in source | For You (Hybrid), Content Based, Collaborative |
-| Handle invalid inputs/missing user information | Implemented and unit-tested at recommender/integration-contract level | Empty/unknown IDs and no-result states handled |
-| Streamlit source code | Included | `app.py`, `recommender.py` |
-| Working application screenshots | Partially available | Existing screenshots are Tasks 6–8; fresh Task 11 browser screenshots still need capture |
-| requirements and setup instructions | Included | `requirements.txt`, `requirements-dev.txt`, `README.md` |
-
-## Task 12 — Testing, documentation and deployment
+## Task 11 â€” Streamlit UI and model integration
 
 | Mentor requirement | Status | Notes |
 |---|---|---|
-| Test with different users | Account-isolation automated test passes; browser verification pending | Register two accounts and verify private ratings, interests and Watch Later lists |
-| Test valid and invalid inputs | Automated tests pass | Manual UI test cases listed in `TEST_REPORT.md` |
-| Verify recommendation generation | Automated model tests pass | Content, CF, hybrid and interest route covered |
-| Verify Streamlit/model integration | Source and syntax checks pass; browser verification pending | Streamlit is not installed in this validation environment |
-| Fix errors/usability | Source updated | Hybrid menu label, interests and session rating personalization wired into feed |
-| Prepare documentation | Complete | README and technical documentation updated |
-| README setup/run instructions | Complete | Windows PowerShell and test commands included |
-| Deploy using suitable platform | Prepared, not published | Streamlit Community Cloud steps supplied; owner account required |
-| Final demonstration | Preparation complete; live demo pending | Capture current UI screenshots and demonstrate 3 modes after local launch |
+| Set up Streamlit application | Implemented | `app.py`; Streamlit dependency declared in `requirements.txt` |
+| Home page introducing the system | Implemented | TED Talks branding and recommendation feed |
+| Select or search TED Talks | Implemented | Search supports title, speaker, description, and topic tags; content-based seed selection is available |
+| Select interests or provide ratings | Implemented | Account interests and talk ratings support personalization |
+| Connect to hybrid model | Implemented | Hybrid recommendations combine content signals with collaborative research-profile interaction data where available |
+| Display recommended talks and details | Implemented | Talk cards show talk information and a Watch link when a valid TED URL is available |
+| Offer recommendation modes | Implemented | For You (Hybrid), Content Based, and Collaborative |
+| Handle invalid inputs and missing user information | Implemented and unit-tested at recommender level | Empty/unknown identifiers and no-result conditions are handled by recommender logic |
+| Account registration and login | Implemented | Private account flow with password hashing and account-specific data |
+| Library | Implemented | Users can save and remove talks in their account-specific Library |
+| History | Implemented | Records Watch/open clicks per account; does not verify external video playback |
+| Speaker profiles and follows | Implemented | Follow/Unfollow controls are on speaker profiles |
+| Subscriptions | Implemented | Lists followed speakers and their talks |
+| Light/dark themes | Implemented | Theme switching is available in the application |
+| Application screenshots | Updated | Current app screenshots are listed in `README.md`; no dedicated History screenshot is included |
+| Requirements and setup instructions | Included | `requirements.txt`, `requirements-dev.txt`, and `README.md` |
 
-## New account feature update (2026-12-02)
+## Task 12 â€” Testing, documentation and deployment
 
-- Login and Register screens replace the public demo-user profile selector.
-- Usernames are unique and passwords are stored as salted PBKDF2-HMAC-SHA256 hashes.
-- Ratings, interests, and Watch Later items are persisted per account in local SQLite storage.
-- The app no longer exposes the existing 12 simulated user profiles for visitors to select.
-- Registered users' private ratings are not currently merged into the collaborative research matrix; the collaborative demonstration still uses the supplied simulated interactions.
-- The local SQLite database is ignored by Git. Before public hosting, migrate to a managed persistent database.
+| Mentor requirement | Status | Notes |
+|---|---|---|
+| Test recommendation logic | Recorded automated tests passed | Content-based, collaborative, and hybrid recommendation coverage |
+| Test account registration/authentication | Recorded automated tests passed | Registration, password hashing, login validation, and duplicate username rejection |
+| Test account data isolation | Recorded automated test passed | Ratings, saved items, and interests are isolated by account |
+| Test research-profile linking constraint | Automated test present | Backend test checks one-to-one linking and duplicate-link rejection |
+| Test application features | Exercised during local walkthrough | See `TEST_REPORT.md`; fresh clean-startup and responsive-layout checks still need final confirmation |
+| Verify Streamlit/model integration | Implemented and exercised locally | Re-run from a clean start before release; deployment is not yet verified |
+| Prepare documentation | Updated | README, technical documentation, test report, and this completion status |
+| Prepare deployment instructions | Complete as preparation | `DEPLOYMENT_GUIDE.md` is present |
+| Publish application | Not deployed | Intentionally waiting for mentor approval |
+| Final hosted demonstration | Pending | Requires mentor approval, deployment, and live acceptance checks |
+
+## Account and research-profile behavior
+
+- The public application uses Login and Register screens; the public registration interface does not provide a research-profile selector.
+- The backend retains one-to-one research-profile linking support, and the account-store test checks that a dataset profile cannot be linked to multiple accounts.
+- The 12 supplied research profiles are demonstration data, not real TED viewer accounts or real viewer activity.
+- Existing project account/profile mappings are configured for the collaborative demonstration. Newly registered accounts are not offered a public profile-selection step.
+- Private ratings from newly registered accounts are not automatically merged into the supplied simulated collaborative interaction matrix.
+- Passwords are stored as PBKDF2-HMAC-SHA256 hashes, not plaintext.
+- Account-specific ratings, interests, Library items, and History entries use local SQLite storage. Speaker follows use a separate local SQLite database.
+- Local database files are excluded from Git. Public hosting requires managed persistent storage.
 
 ## Verification summary
 
-- `python -m compileall -q app.py recommender.py auth_store.py tests`: passed.
-- `python -m pytest -q`: 6 passed (including registration/login and account-isolation tests).
-- Updated Streamlit UI/browser flow: not executed in this validation environment because Streamlit is not installed here.
-- GitHub update for this account feature: not yet pushed.
-- Public deployment: intentionally postponed until mentor approval.
+- The latest recorded automated test result is **6 passed**.
+- Syntax compilation was recorded as successful using `python -m compileall -q app.py recommender.py auth_store.py tests`.
+- Feature checks for search, browsing, recommendation modes, personalization, speaker follows, Subscriptions, Library, History, and themes were exercised during the local project walkthrough.
+- A fresh clean-startup check and responsive desktop/narrow-width check should be confirmed before release.
+- The project changes were committed and pushed to branch `uma`; latest confirmed commit is `8db693e`.
+- Public deployment has not been performed and remains postponed until mentor approval.
 
-Do not describe the updated account UI as browser-verified until the login, registration, logout, and two-account isolation flows have been tested in the local Streamlit app.
+## Remaining actions before public release
 
-
-## Research-profile account linking update (2026-12-02)
-
-- Registration now optionally allows a person to link one unclaimed simulated research profile from `user_interactions.csv` to their private login account.
-- The profile list is shown only during registration, not as a public profile-switching menu.
-- The database enforces a unique link so a research profile cannot be claimed by multiple accounts.
-- Collaborative recommendations use the research profile linked to the authenticated account. Accounts without a linked profile receive an explanatory cold-start message.
-- New tests verify profile linking and duplicate-link rejection.
-- Browser/UI verification remains necessary; do not claim the new account screens are visually tested until launched locally.
+1. Re-run automated tests and syntax compilation from the latest working tree.
+2. Confirm a fresh application startup and check the responsive layout.
+3. Obtain mentor approval before deployment.
+4. Configure managed persistent storage before public hosting.
+5. Deploy and complete live acceptance checks only after approval.

@@ -1,82 +1,109 @@
-# TED Talks Recommendation System — Test Report
+# TED Talks Recommendation System â€” Test Report
 
-**Execution date:** 2026-12-02
-**Scope:** Recommender tests, account registration/authentication and per-user data-isolation tests, syntax compilation, and deployment readiness review.
+**Report date:** 2026-12-02
+**Repository branch:** `uma`
+**Latest confirmed pushed commit:** `8db693e`
+**Scope:** Recommendation logic, account registration/authentication, per-account data isolation, syntax compilation, application feature checks, and deployment readiness.
 
 ## 1. Test environment and limitations
 
-- Python runtime: current project execution environment (Python version can be recorded locally with `python --version`).
+- Local development environment: Windows PowerShell with the project virtual environment (`.venv`).
+- Python version previously reported for the project environment: Python 3.14.6.
 - Automated test command: `python -m pytest -q`.
-- Syntax command: `python -m compileall -q app.py recommender.py tests`.
-- Dataset: `data/processed/ted_talks_selected.csv` and `data/interaction/user_interactions.csv`.
-- Streamlit is declared in `requirements.txt` but is not installed in the validation container. Therefore a real Streamlit server/browser session and responsive visual checks were not executed here.
-
+- Syntax command: `python -m compileall -q app.py recommender.py auth_store.py tests`.
+- Main dataset: `data/processed/ted_talks_selected.csv`.
+- Interaction dataset: `data/interaction/user_interactions.csv`.
+- The results below reflect the latest test results recorded during project work. The documentation update itself does not constitute a fresh test execution.
 
 ## 2. Automated test results
 
-The automated test suite was executed using:
+The recorded automated test run reported:
 
-powershell
+```powershell
 python -m pytest -q
+```
 
+**Recorded result: 6 passed.**
 
-**Result: 6 passed**
+Coverage represented in the test suite includes:
 
-| ID | Test | Result |
+- TED dataset loading and preparation of combined text.
+- Content-based recommendation behavior, including exclusion of the selected seed talk.
+- Collaborative recommendation behavior, including exclusion of already-rated talks.
+- Hybrid recommendation output.
+- Account registration, password hashing, login validation, and duplicate-username rejection.
+- Per-account isolation of ratings, saved items, and interests.
+- One-to-one research-profile linking and duplicate-link rejection.
+
+The account test file includes a test for linking a dataset profile once. The public registration interface no longer exposes a profile-selection control; the backend linking capability and its test are separate from that UI behavior.
+
+**Important count note:** The recorded pytest output says `6 passed`. Do not interpret the coverage bullets above as seven separate tests. Re-run pytest to confirm the current count if code has changed since that recorded run.
+
+Syntax compilation was previously recorded as successful using:
+
+```powershell
+python -m compileall -q app.py recommender.py auth_store.py tests
+```
+
+**Recorded syntax result: PASS.**
+
+## 3. Application feature checks
+
+The following feature areas were exercised during the local project walkthrough:
+
+| ID | Feature area | Recorded status |
 |---|---|---|
-| A01 | TED dataset loads and contains combined text | PASS |
-| A02 | Content recommendations exclude the selected seed talk | PASS |
-| A03 | Collaborative recommendations exclude already-rated talks | PASS |
-| A04 | Hybrid recommendations return valid TED Talk IDs | PASS |
-| A05 | Account registration, password hashing and login validation | PASS |
-| A06 | Ratings, interests and saved talks remain isolated by account | PASS |
+| F01 | Login and registration flow | Checked during local feature testing |
+| F02 | Search and Explore | Checked during local feature testing |
+| F03 | Topic browsing | Checked during local feature testing |
+| F04 | Recommendation modes: Hybrid, Content Based, Collaborative | Checked during local feature testing |
+| F05 | Interest and rating-based personalization | Checked during local feature testing |
+| F06 | Speaker profile and Follow/Unfollow | Checked during local feature testing |
+| F07 | Subscriptions and followed-speaker talks | Checked during local feature testing |
+| F08 | Library save/remove behavior | Checked during local feature testing |
+| F09 | History records Watch/open clicks | Checked during local feature testing |
+| F10 | Light/dark theme | Checked during local feature testing |
 
-Syntax compilation was checked separately using:
+These feature checks are based on the project walkthrough history; they are not a substitute for a fresh, reproducible test run. A final clean-startup check and a dedicated responsive-width check should be confirmed before release.
 
-powershell
-python -m compileall -q app.py recommender.py tests
+## 4. Screenshot evidence
 
-**Syntax compilation: PASS.**
+The current repository contains these application screenshots:
 
-Automated test status: **PASS (4/4).**
+- `screenshots/01_login.png`
+- `screenshots/02_home_recommendations.png`
+- `screenshots/03_explore_search.png`
+- `screenshots/04_browse_topics.png`
+- `screenshots/05_speaker_profile.png`
+- `screenshots/06_subscriptions.png`
+- `screenshots/07_library.png`
+- `screenshots/09_recommendation_modes.png`
 
+The current set does not include a dedicated History screenshot. Older task/evaluation screenshots are also present in the screenshots folder. Screenshots provide UI evidence but do not independently prove backend behavior or successful video playback.
 
-## 3. Manual acceptance tests — still required
+## 5. Known limitations and pending checks
 
-The following require launching the app in a browser and interacting with it. They are deliberately not marked Pass based on source inspection.
+| ID | Check | Status / note |
+|---|---|---|
+| P01 | Fresh clean-startup verification | Confirm once more from the current committed working tree |
+| P02 | Responsive desktop and narrow/mobile layout | Not confirmed by the evidence reviewed for this report |
+| P03 | Hosted Streamlit build and live acceptance tests | Pending; deployment has not been performed |
+| P04 | Persistent account storage for public hosting | Pending; local SQLite is currently used |
+| P05 | History playback confirmation | Not supported; History records the Watch/open click, not actual playback or completion |
 
-| ID | Manual test | Expected result | Status |
-|---|---|---|---|
-| M01 | Launch `python -m streamlit run app.py` | Login/Register screen opens without startup errors | NOT RUN in this validation container — Streamlit package unavailable |
-| M02 | Register two accounts, log in/out | Registration works; each account sees only its own preferences | Storage isolation covered by A06; browser flow NOT RUN |
-| M03 | Search valid and unmatched keywords | Matching results and friendly empty state | NOT RUN |
-| M04 | Select topics and speaker avatars | Correct filtered talks appear | NOT RUN |
-| M05 | Select each recommendation mode | Each mode displays the appropriate behavior | NOT RUN |
-| M06 | Select interests in For You | Interest profile influences results | NOT RUN |
-| M07 | Rate a talk and revisit For You | Highest-rated talk is used as the content seed | NOT RUN |
-| M08 | Switch light/dark themes | All controls and text remain readable | NOT RUN |
-| M09 | Save and remove a Watch Later item | Account-specific list updates and persists after relogin | NOT RUN |
-| M10 | Test desktop and narrow/mobile widths | No important clipping/overlap | NOT RUN |
-| M11 | Test a new account with no ratings | Interest-based or general content recommendations appear without a crash | NOT RUN |
+## 6. Repository and deployment status
 
-## 4. Evidence and screenshots
+- The project changes were committed on branch `uma`.
+- Latest confirmed pushed commit: `8db693e` (`Update TED Talks recommendation system and screenshots`).
+- The working tree was reported clean after the push.
+- Streamlit deployment is intentionally postponed until mentor approval.
+- Before public deployment, replace local SQLite persistence with a managed persistent database and complete hosted acceptance testing.
 
-The package includes six screenshots of the prior Task 11 UI. They predate the new Login/Register gate and therefore do not prove the new account flow. Capture fresh login, registration, account-isolation, and authenticated-home screenshots after running the updated app locally.
+## 7. Final status
 
-## 5. Final test status
-
-**Automated tests: PASS (6/6).**
-
-**Syntax compilation: PASS.**
-
-**Updated Streamlit account UI: not browser-verified in this environment.**
-
-**Core recommendation modes: VERIFIED.**
-
-**Additional manual checks: PARTIALLY PENDING.**
-
-**GitHub update for the account feature: not yet committed/pushed.**
-
-**Streamlit deployment: intentionally postponed until mentor approval.**
-
-**Hosting note:** the SQLite account store is local/demo storage. Configure a managed persistent database before public deployment.
+- **Recorded automated tests:** 6 passed.
+- **Recorded syntax compilation:** PASS.
+- **Application feature checks:** Exercised during the local walkthrough; see Section 3.
+- **Fresh clean-startup and responsive-layout checks:** Require final confirmation.
+- **GitHub update:** Committed and pushed to `origin/uma` at `8db693e`.
+- **Public deployment:** Not performed; awaiting mentor approval.
