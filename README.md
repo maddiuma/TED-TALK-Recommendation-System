@@ -2,7 +2,7 @@
 
 A Streamlit application for discovering TED Talks using content-based, user-based collaborative-filtering, and hybrid recommendations.
 
-**Repository:** [GitHub â€“ TED Talks Recommendation System](https://github.com/maddiuma/TED-TALK-Recommendation-System)
+**Repository:** [GitHub – TED Talks Recommendation System](https://github.com/maddiuma/TED-TALK-Recommendation-System)
 
 ## Features
 
@@ -16,44 +16,44 @@ A Streamlit application for discovering TED Talks using content-based, user-base
 - Register a private account or log in with an existing username and password.
 - Keep each account's ratings, interests, Library, and History separate.
 - Choose interests to personalize the **For You (Hybrid)** feed.
-- Rate talks (1â€“5); the highest-rated talk can be used as a content seed for hybrid recommendations.
+- Rate talks (1–5); the highest-rated talk can be used as a content seed for hybrid recommendations.
 - Compare three recommendation modes:
-  1. **For You (Hybrid)** â€” combines content similarity with collaborative preferences where linked research-profile interaction data is available.
-  2. **Content Based** â€” recommends talks similar to a selected talk.
-  3. **Collaborative** â€” recommends talks using ratings from users with similar rating patterns.
+  1. **For You (Hybrid)** — combines content similarity with collaborative preferences where linked research-profile interaction data is available.
+  2. **Content Based** — recommends talks similar to a selected talk.
+  3. **Collaborative** — recommends talks using ratings from users with similar rating patterns.
 - Open the original TED page when a valid TED URL is available.
 
 ## Project structure
 
 ```text
 TED-TALK-Recommendation-System/
-â”œâ”€â”€ app.py
-â”œâ”€â”€ recommender.py
-â”œâ”€â”€ auth_store.py
-â”œâ”€â”€ requirements.txt
-â”œâ”€â”€ requirements-dev.txt
-â”œâ”€â”€ README.md
-â”œâ”€â”€ LICENSE
-â”œâ”€â”€ TECHNICAL_DOCUMENTATION.md
-â”œâ”€â”€ TEST_REPORT.md
-â”œâ”€â”€ TASK11_12_COMPLETION_STATUS.md
-â”œâ”€â”€ DEPLOYMENT_GUIDE.md
-â”œâ”€â”€ .streamlit/
-â”‚   â””â”€â”€ config.toml
-â”œâ”€â”€ data/
-â”‚   â”œâ”€â”€ raw/
-â”‚   â”‚   â””â”€â”€ ted_talks.csv
-â”‚   â”œâ”€â”€ processed/
-â”‚   â”‚   â”œâ”€â”€ ted_talks_selected.csv
-â”‚   â”‚   â””â”€â”€ ted_talks_cleaned.csv
-â”‚   â””â”€â”€ interaction/
-â”‚       â””â”€â”€ user_interactions.csv
-â”œâ”€â”€ notebooks/                 # Analysis and recommendation tasks
-â”œâ”€â”€ reports/                   # Task reports and evaluation outputs
-â”œâ”€â”€ screenshots/               # Application and task evidence
-â””â”€â”€ tests/
-    â”œâ”€â”€ test_auth_store.py
-    â””â”€â”€ test_recommender.py
+├── app.py
+├── recommender.py
+├── auth_store.py
+├── requirements.txt
+├── requirements-dev.txt
+├── README.md
+├── LICENSE
+├── TECHNICAL_DOCUMENTATION.md
+├── TEST_REPORT.md
+├── TASK11_12_COMPLETION_STATUS.md
+├── DEPLOYMENT_GUIDE.md
+├── .streamlit/
+│   └── config.toml
+├── data/
+│   ├── raw/
+│   │   └── ted_talks.csv
+│   ├── processed/
+│   │   ├── ted_talks_selected.csv
+│   │   └── ted_talks_cleaned.csv
+│   └── interaction/
+│       └── user_interactions.csv
+├── notebooks/                 # Analysis and recommendation tasks
+├── reports/                   # Task reports and evaluation outputs
+├── screenshots/               # Application and task evidence
+└── tests/
+    ├── test_auth_store.py
+    └── test_recommender.py
 ```
 
 Local account databases (`data/user_accounts.sqlite3` and `speaker_follows.db`) are created during app use and are excluded from Git. Do not commit local account databases.
