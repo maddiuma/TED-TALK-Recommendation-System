@@ -1,0 +1,28 @@
+user_id,model,precision_at_5,recall_at_5,hits,relevant_test_talks
+user_01,Content-based,0.0,0.0,0,2
+user_02,Content-based,0.0,0.0,0,3
+user_03,Content-based,0.0,0.0,0,1
+user_04,Content-based,0.0,0.0,0,1
+user_07,Content-based,0.0,0.0,0,1
+user_08,Content-based,0.0,0.0,0,2
+user_10,Content-based,0.0,0.0,0,1
+user_11,Content-based,0.0,0.0,0,2
+user_12,Content-based,0.0,0.0,0,1
+user_01,Collaborative (mean-centred),0.2,0.5,1,2
+user_02,Collaborative (mean-centred),0.2,0.3333333333333333,1,3
+user_03,Collaborative (mean-centred),0.0,0.0,0,1
+user_04,Collaborative (mean-centred),0.0,0.0,0,1
+user_07,Collaborative (mean-centred),0.2,1.0,1,1
+user_08,Collaborative (mean-centred),0.0,0.0,0,2
+user_10,Collaborative (mean-centred),0.2,1.0,1,1
+user_11,Collaborative (mean-centred),0.2,0.5,1,2
+user_12,Collaborative (mean-centred),0.2,1.0,1,1
+user_01,Hybrid (60:40),0.0,0.0,0,2
+user_02,Hybrid (60:40),0.2,0.3333333333333333,1,3
+user_03,Hybrid (60:40),0.0,0.0,0,1
+user_04,Hybrid (60:40),0.0,0.0,0,1
+user_07,Hybrid (60:40),0.0,0.0,0,1
+user_08,Hybrid (60:40),0.0,0.0,0,2
+user_10,Hybrid (60:40),0.0,0.0,0,1
+user_11,Hybrid (60:40),0.0,0.0,0,2
+user_12,Hybrid (60:40),0.0,0.0,0,1

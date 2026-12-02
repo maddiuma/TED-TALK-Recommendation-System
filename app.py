@@ -2,13 +2,109 @@ from __future__ import annotations
 
 import ast
 import html
+import sqlite3
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 from recommender import TEDTalkRecommender
+from auth_store import (initialize_db, register, authenticate, load_user_data, save_rating, set_saved, save_interests, dataset_user_for_account, record_watch_click, load_watch_history, clear_watch_history)
 
 st.set_page_config(page_title="TED | Discover ideas", page_icon="🔴", layout="wide")
+
+# ----------------------- Account authentication -----------------------------
+initialize_db()
+if "authenticated_user" not in st.session_state:
+    st.session_state.authenticated_user = None
+
+if not st.session_state.authenticated_user:
+    st.markdown("<h1 style='text-align:center'>🔴 TED Talks</h1>", unsafe_allow_html=True)
+    st.markdown("<p style='text-align:center'>Sign in to your personal TED Talks space</p>", unsafe_allow_html=True)
+    login_tab, register_tab = st.tabs(["Login", "Register"])
+    with login_tab:
+        with st.form("login_form"):
+            login_name = st.text_input("Username", key="login_username")
+            login_password = st.text_input("Password", type="password", key="login_password")
+            login_submit = st.form_submit_button("Login", type="primary", use_container_width=True)
+        if login_submit:
+            if authenticate(login_name, login_password):
+                st.session_state.authenticated_user = login_name.strip()
+                st.session_state.account_loaded = False
+                st.rerun()
+            else:
+                st.error("Incorrect username or password.")
+    with register_tab:
+        with st.form("register_form"):
+            new_name = st.text_input("Choose a username", key="register_username")
+            new_password = st.text_input("Create a password", type="password", key="register_password")
+            confirm_password = st.text_input("Confirm password", type="password", key="confirm_password")
+            st.caption("Create your own private account. Your ratings, interests and saved Library talks will be kept separate from other users.")
+            register_submit = st.form_submit_button("Create account", type="primary", use_container_width=True)
+        if register_submit:
+            if new_password != confirm_password:
+                st.error("Passwords do not match.")
+            else:
+                try:
+                    register(new_name, new_password, None)
+                    st.success("Account created. Please log in with your new credentials.")
+                except ValueError as exc:
+                    st.error(str(exc))
+    st.info("Each account has its own ratings, interests and Library. Your password is stored as a secure hash.")
+    st.stop()
+
+current_user = st.session_state.authenticated_user
+current_dataset_user = dataset_user_for_account(current_user)
+
+# Speaker follows live in a separate SQLite file so the existing authentication
+# database and its account/profile mappings are never altered.
+FOLLOW_DB = Path(__file__).resolve().parent / "speaker_follows.db"
+
+def initialize_follow_store():
+    with sqlite3.connect(FOLLOW_DB) as conn:
+        conn.execute("""CREATE TABLE IF NOT EXISTS speaker_follows (
+            username TEXT NOT NULL,
+            speaker TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (username, speaker)
+        )""")
+
+def get_followed_speakers(username):
+    with sqlite3.connect(FOLLOW_DB) as conn:
+        rows = conn.execute(
+            "SELECT speaker FROM speaker_follows WHERE username = ? ORDER BY speaker COLLATE NOCASE",
+            (username,),
+        ).fetchall()
+    return [row[0] for row in rows]
+
+def set_speaker_follow(username, speaker, follow):
+    with sqlite3.connect(FOLLOW_DB) as conn:
+        if follow:
+            conn.execute(
+                "INSERT OR IGNORE INTO speaker_follows (username, speaker) VALUES (?, ?)",
+                (username, speaker),
+            )
+        else:
+            conn.execute(
+                "DELETE FROM speaker_follows WHERE username = ? AND speaker = ?",
+                (username, speaker),
+            )
+
+def toggle_speaker_follow(speaker):
+    followed = set(get_followed_speakers(current_user))
+    set_speaker_follow(current_user, speaker, speaker not in followed)
+
+initialize_follow_store()
+if not st.session_state.get("account_loaded", False):
+    account_ratings, account_saved, account_interests = load_user_data(current_user)
+    st.session_state.ratings = account_ratings
+    st.session_state.saved = account_saved
+    st.session_state.interests = account_interests
+    # Clear per-talk widget values from any previous account in this browser session.
+    for widget_key in list(st.session_state.keys()):
+        if str(widget_key).startswith(("home_rate_", "home_rate_save_")):
+            st.session_state.pop(widget_key, None)
+    st.session_state.account_loaded = True
+
 
 # ---------------------------- Session state ---------------------------------
 for key, default in {
@@ -238,6 +334,33 @@ div.st-key-theme_mode_toggle [data-testid="stButton"] > button:hover *{{
   -webkit-text-fill-color:var(--text) !important;
   font-weight:600 !important;
 }}
+/* Theme-aware Streamlit alerts (st.info, st.warning, st.success, st.error).
+   The default pale-blue alert background made white text unreadable in Dark Mode. */
+[data-testid="stAlert"],
+[data-testid="stAlert"] > div,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"],
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] *,
+[data-testid="stNotification"],
+[data-testid="stNotification"] * {{
+  background-color:var(--panel2) !important;
+  color:var(--text) !important;
+  -webkit-text-fill-color:var(--text) !important;
+  border-color:var(--line) !important;
+  opacity:1 !important;
+}}
+[data-testid="stAlert"] {{
+  border:1px solid var(--line) !important;
+  border-radius:10px !important;
+}}
+[data-testid="stAlert"] svg {{
+  fill:var(--text) !important;
+  color:var(--text) !important;
+}}
+[data-testid="stAlert"] a {{
+  color:var(--red) !important;
+  -webkit-text-fill-color:var(--red) !important;
+}}
+
 /* Placeholder text was also too dark against the dark search field. */
 div[data-testid="stTextInput"] input{{color:var(--text) !important;-webkit-text-fill-color:var(--text) !important;}}
 div[data-testid="stTextInput"] input::placeholder{{
@@ -304,8 +427,8 @@ except Exception as exc:
 # cached above with cache_resource; these caches avoid repeating scoring work
 # when users change unrelated controls such as theme or navigation.
 @st.cache_data(show_spinner=False, ttl=900)
-def cached_hybrid(_engine, user_id, top_n=40):
-    return _engine.hybrid_recommendations(user_id=user_id, top_n=top_n)
+def cached_hybrid(_engine, seed_talk_id=None, interests=None, top_n=40):
+    return _engine.hybrid_recommendations(seed_talk_id=seed_talk_id, interests=interests, top_n=top_n)
 
 @st.cache_data(show_spinner=False, ttl=900)
 def cached_collaborative(_engine, user_id, top_n=40):
@@ -385,13 +508,22 @@ def show_talk_card(row, key_prefix):
         if st.button("♥ Saved" if saved else "＋ Save", key=f"{key_prefix}_save_{tid}", use_container_width=True):
             if saved:
                 st.session_state.saved.remove(tid)
+                set_saved(current_user, tid, False)
             else:
                 st.session_state.saved.append(tid)
+                set_saved(current_user, tid, True)
             st.rerun()
     with watch_col:
         url = str(row.get("url", "") or "")
         if url.startswith("https://www.ted.com/"):
-            st.link_button("Watch ↗", url, use_container_width=True)
+            if st.button("Watch ↗", key=f"{key_prefix}_watch_{tid}", use_container_width=True):
+                # We can record the outbound watch action, but cannot verify playback
+                # because the video opens on TED's external website.
+                record_watch_click(current_user, tid, title, speaker, url)
+                st.session_state[f"pending_watch_{tid}"] = True
+                st.rerun()
+            if st.session_state.get(f"pending_watch_{tid}"):
+                st.link_button("Continue to TED ↗", url, use_container_width=True)
         else:
             st.button("Watch", key=f"{key_prefix}_watch_{tid}", disabled=True, use_container_width=True)
     with st.expander("Rate", expanded=False):
@@ -400,7 +532,8 @@ def show_talk_card(row, key_prefix):
                                   key=f"{key_prefix}_rate_{tid}")
         if st.button("Save rating", key=f"{key_prefix}_rate_save_{tid}"):
             st.session_state.ratings[tid] = int(rating)
-            st.toast("Rating saved")
+            save_rating(current_user, tid, int(rating))
+            st.toast("Rating saved to your account")
 
 def show_grid(frame, key_prefix, max_items=40):
     if frame is None or frame.empty:
@@ -416,8 +549,10 @@ def show_grid(frame, key_prefix, max_items=40):
 
 # ---------------------------- Sidebar ----------------------------------------
 def open_topic(topic):
-    """Navigate to Explore when a Discover topic is clicked."""
+    """Open Explore with only the newly selected Discover topic active."""
     st.session_state.active_topic = topic
+    st.session_state.active_speaker = None
+    st.session_state.search_text = ""
     st.session_state.page = "Explore"
 
 
@@ -436,7 +571,7 @@ def select_speaker(speaker):
 with st.sidebar:
     st.markdown('<div class="brand"><span>TED</span> Talks</div><div class="brand-sub">Ideas worth spreading</div>', unsafe_allow_html=True)
     st.markdown('<div class="side-label">YOUR SPACE</div>', unsafe_allow_html=True)
-    nav = st.radio("Navigation", ["Home","Explore","Subscriptions","Library","History","Watch Later","Your Clips"],
+    nav = st.radio("Navigation", ["Home","Explore","Subscriptions","Library","History"],
                    key="page", label_visibility="collapsed")
     st.markdown('<div class="side-label">DISCOVER</div>', unsafe_allow_html=True)
     for label in ["Learning","Technology","Science","Society","Health"]:
@@ -447,7 +582,19 @@ with st.sidebar:
             on_click=open_topic,
             args=(label,),
         )
+    st.markdown('<div class="side-label">PERSONALIZE YOUR FEED</div>', unsafe_allow_html=True)
+    available_interests = ["Technology", "Education", "Science", "Health", "Society", "Business", "Psychology", "Environment", "Design", "AI"]
+    chosen_interests = st.multiselect("Your interests", available_interests, default=st.session_state.interests, key="account_interest_picker")
+    if st.button("Save interests", key="save_account_interests", use_container_width=True):
+        st.session_state.interests = chosen_interests
+        save_interests(current_user, chosen_interests)
+        st.success("Your interests have been saved.")
     st.markdown('<div class="side-foot">Your personal space for discovering ideas, saving talks and exploring new perspectives.</div>', unsafe_allow_html=True)
+
+# A speaker selected on Home/Explore should not filter personal-library pages.
+# Clear it on personal-library pages so saved/history views are not filtered by a speaker.
+if nav in {"Library", "History", "Subscriptions"} and st.session_state.active_speaker is not None:
+    st.session_state.active_speaker = None
 
 # ---------------------------- Header -----------------------------------------
 # Keep the theme toggle in its own column: it must never sit on top of the search box.
@@ -473,18 +620,12 @@ with h3:
             st.session_state.theme = "Light" if dark else "Dark"
             st.rerun()
 with h4:
-    st.markdown('<div class="header-profile">', unsafe_allow_html=True)
-    user_ids = model.user_ids
-    selected_user = st.selectbox(
-        "Profile",
-        user_ids if user_ids else ["No profiles"],
-        index=0,
-        disabled=not user_ids,
-        label_visibility="collapsed",
-    )
-    st.markdown('</div>', unsafe_allow_html=True)
-    if not user_ids:
-        selected_user = None
+    st.caption(f"Signed in: **{safe(current_user)}**")
+    if st.button("Log out", key="account_logout", use_container_width=True):
+        for key in list(st.session_state.keys()):
+            if key in {"ratings", "saved", "interests", "account_loaded", "authenticated_user"} or str(key).startswith(("home_rate_", "home_rate_save_")):
+                st.session_state.pop(key, None)
+        st.rerun()
 st.markdown('<div class="topline"></div>', unsafe_allow_html=True)
 
 # ---------------------------- Topic chips ------------------------------------
@@ -504,7 +645,9 @@ for i, topic in enumerate(topics[:9]):
 # ---------------------------- Speaker circles --------------------------------
 speaker_series = model.talks["speaker"].astype("string").str.strip()
 speaker_names = speaker_series[speaker_series.notna() & speaker_series.ne("")].value_counts().head(12).index.tolist()
-if speaker_names:
+if speaker_names and nav in {"Home", "Explore"}:
+    # Keep the discovery strip lightweight: selecting an avatar opens that
+    # speaker's profile below; follow controls live only on the profile.
     avatar_cols = st.columns(12, gap="small")
     for i, name in enumerate(speaker_names):
         initials = "".join(part[0] for part in str(name).split()[:2]).upper()
@@ -514,7 +657,7 @@ if speaker_names:
             st.button(
                 initials,
                 key=f"speaker_avatar_{i}",
-                help=f"Show TED Talks by {name}",
+                help=f"View {name}'s speaker profile",
                 use_container_width=True,
                 on_click=select_speaker,
                 args=(name,),
@@ -523,28 +666,61 @@ if speaker_names:
             st.markdown(f'<div class="avatar-name">{safe(short_name)}</div>', unsafe_allow_html=True)
 st.write("")
 
+# A single follow action is shown only after a speaker is selected, like a
+# creator/channel profile on YouTube or Instagram.
+if st.session_state.active_speaker and nav in {"Home", "Explore"}:
+    profile_speaker = st.session_state.active_speaker
+    profile_talk_count = int(model.talks[model.talks["speaker"].astype(str).eq(str(profile_speaker))].shape[0])
+    profile_col, action_col = st.columns([5, 1.3], vertical_alignment="center")
+    with profile_col:
+        st.markdown(f"### {safe(profile_speaker)}")
+        st.caption(f"TED Speaker · {profile_talk_count} talks")
+    with action_col:
+        is_followed = profile_speaker in set(get_followed_speakers(current_user))
+        if is_followed:
+            st.caption("Following")
+            profile_follow_label = "Unfollow"
+        else:
+            profile_follow_label = "＋ Follow"
+        if st.button(
+            profile_follow_label,
+            key="speaker_profile_follow_toggle",
+            use_container_width=True,
+            type="secondary",
+        ):
+            set_speaker_follow(current_user, profile_speaker, not is_followed)
+            st.rerun()
+    st.divider()
+
 # ---------------------------- Build result set -------------------------------
-topic_filter = None if st.session_state.active_topic == "All" else [st.session_state.active_topic]
+topic_filter = (
+    [st.session_state.active_topic]
+    if nav == "Explore" and st.session_state.active_topic != "All"
+    else None
+)
 feed_error = None
 try:
     # Speaker selection must search the full TED dataset, not only the current
     # Home recommendation batch (which may not contain that speaker).
-    if st.session_state.active_speaker and nav not in ["History", "Your Clips"]:
+    if st.session_state.active_speaker and nav not in {"History", "Subscriptions"}:
         results = model.talks.copy()
-    elif nav == "Watch Later":
-        results = model.talks[model.talks["talkid"].astype(str).isin(st.session_state.saved)].copy()
     elif nav == "Subscriptions":
-        results = model.talks[model.talks["speaker"].isin(speaker_names)].copy()
-    elif nav in ["History", "Your Clips"]:
+        followed_speakers = get_followed_speakers(current_user)
+        results = model.talks[model.talks["speaker"].isin(followed_speakers)].copy()
+    elif nav == "History":
         results = model.talks.head(0).copy()
     elif nav == "Library":
-        results = model.talks.copy()
+        results = model.talks[model.talks["talkid"].astype(str).isin(st.session_state.saved)].copy()
     elif search.strip() or nav == "Explore" or topic_filter:
-        results = model.search(search, topic_filter, limit=len(model.talks))
+        # Start from the full dataset; apply search and topic filters uniformly
+        # below so they also work when a speaker filter is active.
+        results = model.talks.copy()
     else:
         # Try the hybrid model first. If it fails or has no candidates, show
         # real dataset talks instead of leaving the page empty.
-        results = cached_hybrid(model, selected_user, 40) if selected_user else model.talks.head(40).copy()
+        best_rated = sorted(st.session_state.ratings.items(), key=lambda item: item[1], reverse=True)
+        seed_id = best_rated[0][0] if best_rated else None
+        results = cached_hybrid(model, seed_id, st.session_state.interests, 40)
         if results is None or results.empty:
             results = model.talks.head(40).copy()
 except Exception as exc:
@@ -552,15 +728,71 @@ except Exception as exc:
     results = model.talks.head(40).copy()
 
 try:
-    if search.strip() and nav in ["Watch Later", "Library", "Subscriptions"]:
-        mask = (
-            results["title"].str.contains(search, case=False, na=False)
-            | results["speaker"].str.contains(search, case=False, na=False)
-            | results["tags"].str.contains(search, case=False, na=False)
-        )
-        results = results[mask]
-    if topic_filter and nav != "Explore":
-        results = results[results["tags"].str.casefold().str.contains(topic_filter[0].casefold(), na=False)]
+    # Apply search on every page, including Home and Explore. Try exact
+    # substring matching first; only if that returns nothing, use conservative
+    # typo-tolerant token matching (e.g. "technolgy" -> "technology").
+    if search.strip():
+        import difflib
+        import re
+
+        query = search.strip()
+        searchable_columns = [c for c in ("title", "speaker", "tags") if c in results.columns]
+        search_text = results[searchable_columns].fillna("").astype(str)
+        combined_text = search_text.agg(" ".join, axis=1)
+
+        exact_mask = pd.Series(False, index=results.index)
+        for column in searchable_columns:
+            exact_mask |= search_text[column].str.contains(
+                query, case=False, regex=False, na=False
+            )
+
+        if exact_mask.any():
+            results = results[exact_mask]
+        else:
+            # Build a vocabulary from the current searchable TED talks. Short
+            # words are left exact to avoid noisy fuzzy matches.
+            vocabulary = set()
+            for value in combined_text:
+                vocabulary.update(
+                    token.casefold()
+                    for token in re.findall(r"[a-zA-Z0-9]+", value)
+                    if len(token) >= 4
+                )
+
+            query_tokens = [
+                token.casefold()
+                for token in re.findall(r"[a-zA-Z0-9]+", query)
+            ]
+            corrected_tokens = []
+            for token in query_tokens:
+                if len(token) < 4 or token in vocabulary:
+                    corrected_tokens.append(token)
+                    continue
+                closest = difflib.get_close_matches(
+                    token, vocabulary, n=1, cutoff=0.78
+                )
+                corrected_tokens.append(closest[0] if closest else token)
+
+            # Match all query words against each talk's combined title,
+            # speaker and topic text. If no useful correction was found,
+            # preserve the original no-results behavior.
+            corrected_query = " ".join(corrected_tokens)
+            if corrected_tokens and corrected_tokens != query_tokens:
+                fuzzy_mask = pd.Series(True, index=results.index)
+                for token in corrected_tokens:
+                    fuzzy_mask &= combined_text.str.contains(
+                        re.escape(token), case=False, regex=True, na=False
+                    )
+                results = results[fuzzy_mask]
+            else:
+                results = results.head(0)
+
+    # Apply the selected topic consistently after the base result set is built.
+    if topic_filter:
+        tag_values = results["tags"].fillna("").astype(str)
+        results = results[tag_values.str.contains(
+            topic_filter[0], case=False, regex=False, na=False
+        )]
 except Exception as exc:
     feed_error = feed_error or exc
     results = model.talks.head(40).copy()
@@ -571,7 +803,10 @@ if nav == "Home":
     mode1,mode2 = st.columns([1,4])
     with mode1:
         mode = st.selectbox("Feed", ["For you","Content based","Collaborative"], label_visibility="collapsed")
-    if mode == "Content based":
+    if search.strip():
+        # A search query takes priority over recommendation mode selection.
+        pass
+    elif mode == "Content based":
         seed = st.selectbox("Find talks related to", ["Choose a talk"] + model.talks["title"].tolist())
         if seed != "Choose a talk":
             try:
@@ -583,33 +818,69 @@ if nav == "Home":
         else:
             results = model.talks.head(0).copy()
     elif mode == "Collaborative":
-        try:
-            results = cached_collaborative(model, selected_user, 40) if selected_user else model.talks.head(0).copy()
-            if results.empty:
-                st.info("There are not enough similar-user ratings for this profile yet. Showing the TED library instead.")
+        if current_dataset_user:
+            try:
+                results = cached_collaborative(model, current_dataset_user, 40)
+                if results.empty:
+                    st.info("This linked research profile has insufficient similar-user ratings. Showing the TED library instead.")
+                    results = model.talks.head(40).copy()
+            except Exception as exc:
+                feed_error = exc
                 results = model.talks.head(40).copy()
-        except Exception as exc:
-            feed_error = exc
+        else:
+            st.info("Your new account is not linked to a research profile. Collaborative recommendations will become available when sufficient shared interaction data is collected. Your For You feed already uses your own interests and ratings.")
             results = model.talks.head(40).copy()
     st.caption(f"{len(results):,} talks to explore")
 elif nav == "Explore":
     st.markdown('<div class="section-heading">Explore talks</div>', unsafe_allow_html=True)
     st.caption("Browse the library by topic, speaker or keyword.")
-elif nav == "Watch Later":
-    st.markdown('<div class="section-heading">Watch later</div>', unsafe_allow_html=True)
+    if st.session_state.active_topic != "All":
+        st.caption(f"Selected topic: **{safe(st.session_state.active_topic)}**")
 elif nav == "Subscriptions":
     st.markdown('<div class="section-heading">Speakers you follow</div>', unsafe_allow_html=True)
+    followed_speakers = get_followed_speakers(current_user)
+    if not followed_speakers:
+        st.info("You are not following any speakers yet. Open a speaker profile from Home or Explore and select Follow.")
+    else:
+        st.caption("Latest talks from the speakers you follow")
+        for followed_name in followed_speakers:
+            row_col, unfollow_col = st.columns([5, 1.2], vertical_alignment="center")
+            with row_col:
+                speaker_talk_count = int(model.talks[model.talks["speaker"].astype(str).eq(str(followed_name))].shape[0])
+                st.markdown(f"**{safe(followed_name)}**")
+                st.caption(f"{speaker_talk_count} talks")
+            with unfollow_col:
+                st.caption("Following")
+                if st.button("Unfollow", key=f"subscription_unfollow_{followed_name}", use_container_width=True):
+                    set_speaker_follow(current_user, followed_name, False)
+                    st.rerun()
+        st.divider()
 elif nav == "Library":
-    st.markdown('<div class="section-heading">TED Talks library</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-heading">Your Library</div>', unsafe_allow_html=True)
+    st.caption("Talks you have saved. Select Saved on a talk to remove it from your Library.")
+    if not st.session_state.saved:
+        st.info("Your Library is empty. Save a TED Talk from Home or Explore to add it here.")
 elif nav == "History":
     st.markdown('<div class="section-heading">History</div>', unsafe_allow_html=True)
-    st.info("Viewing history will appear here as you watch talks.")
-elif nav == "Your Clips":
-    st.markdown('<div class="section-heading">Your clips</div>', unsafe_allow_html=True)
-    st.info("Clip creation is not available in this academic demo.")
+    st.caption("History records the talks you click to open on TED. Playback completion cannot be verified because videos play on TED's website.")
+    history_rows = load_watch_history(current_user)
+    if history_rows:
+        if st.button("Clear history", key="clear_watch_history"):
+            clear_watch_history(current_user)
+            st.rerun()
+        for talk_id, title, speaker, url, watched_at in history_rows:
+            hcol1, hcol2 = st.columns([5, 1])
+            with hcol1:
+                st.markdown(f"**{safe(title)}**")
+                st.caption(f"{safe(speaker)} · Opened {safe(watched_at)}")
+            with hcol2:
+                st.link_button("Open TED ↗", url, use_container_width=True)
+            st.divider()
+    else:
+        st.info("No viewing activity yet. Click **Watch** on a TED Talk to add it to your history.")
 
 # A selected speaker filters the final feed, including Home recommendation modes.
-if st.session_state.active_speaker and nav not in ["History", "Your Clips"]:
+if st.session_state.active_speaker and nav not in {"History", "Subscriptions"}:
     results = results[results["speaker"].astype(str).eq(str(st.session_state.active_speaker))].copy()
     clear_col, label_col = st.columns([1, 8], vertical_alignment="center")
     with clear_col:
@@ -624,7 +895,18 @@ if feed_error is not None:
     with st.expander("Show technical error"):
         st.exception(feed_error)
 
-if nav not in ["History", "Your Clips"]:
+if nav == "Explore" and st.session_state.active_topic != "All":
+    selected_topic = st.session_state.active_topic.casefold().strip()
+    results = results[
+        results["tags"].apply(
+            lambda value: any(
+                tag.casefold().strip() == selected_topic
+                for tag in topic_list(value)
+            )
+        )
+    ].copy()
+
+if nav != "History":
     page_key = f"visible_count_{nav}"
     st.session_state.setdefault(page_key, 8)
     visible_count = min(int(st.session_state[page_key]), 40)

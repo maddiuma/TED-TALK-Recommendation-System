@@ -49,3 +49,11 @@ data/processed/ted_talks_cleaned.csv
 
 # Keep runtime interaction dataset
 !data/interaction/user_interactions.csv
+# Local user account database (never commit credentials or private preferences)
+data/user_accounts.sqlite3
+data/user_accounts.sqlite3-*
+
+# Local speaker follow database
+speaker_follows.db
+speaker_follows.db-shm
+speaker_follows.db-wal

@@ -6,17 +6,18 @@
 2. Run `python -m pytest -q` and resolve failures.
 3. Confirm `app.py`, `recommender.py`, `requirements.txt`, `.streamlit/config.toml`, `data/processed/ted_talks_selected.csv`, and `data/interaction/user_interactions.csv` are included.
 4. The app uses `ted_talks_selected.csv` by default. The optional raw and cleaned source CSVs are not required at runtime; do not commit an individual file larger than GitHub's file-size limit. Keep those large source files in approved storage or Git LFS if needed for the academic repository.
-5. Do not commit `.venv/`, caches, credentials, secrets, or personal data.
-6. Confirm that you have permission to publish the TED dataset and its derived data.
+5. Do not commit `.venv/`, caches, credentials, secrets, `data/user_accounts.sqlite3`, or personal data.
+6. The current account store is local SQLite for development/demo use. Before enabling public Streamlit Cloud deployment, migrate account records and preferences to a managed persistent database; local app files may be ephemeral and may not be shared consistently across app instances.
+7. Confirm that you have permission to publish the TED dataset and its derived data.
 
 ## 2. Run locally (Windows PowerShell)
 
 ```powershell
-py -3.11 -m venv .venv
+py -3.14 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 For tests:
@@ -42,9 +43,10 @@ python -m pytest -q
 
 ## 4. Privacy and data limitations
 
-- Interaction ratings are simulated demonstration data, not actual TED viewer activity.
-- Session ratings and Watch Later items are temporary and are not stored in a permanent database.
-- Do not collect or commit user passwords or personal information.
+- Interaction ratings in the research CSV are simulated demonstration data, not actual TED viewer activity.
+- Account passwords are stored as salted PBKDF2-HMAC-SHA256 hashes, not plaintext.
+- The local SQLite database stores per-account ratings, interests, and Watch Later items. It must never be committed to Git.
+- Before public hosting, move this database to a managed persistent database and configure credentials through the hosting provider's secrets facility. Do not collect unnecessary personal information.
 
 ## 5. Rollback
 

@@ -1,0 +1,4 @@
+model,users_evaluated,mean_precision_at_5,mean_recall_at_5,total_relevant_hits
+Collaborative (mean-centred),9,0.13333333333333336,0.48148148148148145,6
+Content-based,9,0.0,0.0,0
+Hybrid (60:40),9,0.022222222222222223,0.037037037037037035,1

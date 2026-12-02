@@ -7,14 +7,16 @@ A Streamlit application for discovering TED Talks with content-based, user-based
 - Search TED Talks by title, speaker, description, and topic tags.
 - Browse topics and speaker collections.
 - Switch between light and dark themes.
-- Select a demonstration user profile.
+- Register a new account or log in with an existing username and password.
+- During registration, optionally link one available research profile (`user_01`–`user_12`) to the private account; each research profile can be linked only once.
+- Keep each account's ratings, interests, and Watch Later list separate from other accounts.
 - Choose interests to personalize the **For You (Hybrid)** feed.
-- Rate talks (1–5); the highest-rated talk in the current session becomes a content seed for hybrid recommendations.
+- Rate talks (1–5); your highest-rated talk becomes a content seed for your hybrid recommendations.
 - Compare three recommendation modes:
   1. **For You (Hybrid)** — combines content similarity with collaborative user preferences where interaction data is available.
   2. **Content Based** — recommends talks similar to a selected talk.
   3. **Collaborative** — recommends talks based on ratings from users with similar rating patterns.
-- Save talks to a session-based Watch Later list.
+- Save talks to your account-specific Watch Later list.
 - Open the original TED page when a valid TED URL is present.
 
 ## Project structure
@@ -23,6 +25,7 @@ A Streamlit application for discovering TED Talks with content-based, user-based
 TED-TALK-Recommendation-System/
 ├── app.py
 ├── recommender.py
+├── auth_store.py
 ├── requirements.txt
 ├── requirements-dev.txt
 ├── README.md
@@ -32,7 +35,8 @@ TED-TALK-Recommendation-System/
 ├── .streamlit/config.toml
 ├── data/
 │   ├── processed/ted_talks_selected.csv
-│   └── interaction/user_interactions.csv
+│   ├── interaction/user_interactions.csv
+│   └── user_accounts.sqlite3  # created locally; do not commit
 ├── notebooks/                 # Tasks 1–10
 ├── reports/                   # Task reports and evaluation outputs
 ├── screenshots/               # Streamlit application screenshots
@@ -82,18 +86,19 @@ Open the local URL printed by Streamlit (normally `http://localhost:8501`). Stop
 
 ```powershell
 pip install -r requirements-dev.txt
-python -m compileall -q app.py recommender.py tests
+python -m compileall -q app.py recommender.py auth_store.py tests
 python -m pytest -q
 ```
 
-The automated test suite verifies dataset loading, content-based recommendations, collaborative recommendations, and hybrid recommendation output. The latest verified result is 4 passed.
+The automated test suite verifies dataset loading, content-based recommendations, collaborative recommendations, hybrid recommendation output, account registration/login, per-account preference isolation, and one-to-one linking of research profiles.
 
 ## Data and privacy notes
 
 - The project contains 4,609 selected TED Talk records in the selected dataset.
-- The interaction dataset contains simulated demonstration ratings. It is not real TED viewer activity. Collaborative and hybrid recommendations are academic demonstrations based on those simulated interactions.
-- Ratings and Watch Later selections are stored only in the current Streamlit session. They are not permanent accounts and may reset when the session ends.
-- The application does not require passwords or personal account information.
+- The interaction dataset contains simulated demonstration ratings from up to 12 research profiles. It is not real TED viewer activity. During registration, a person can link one unclaimed research profile to their private login; linked accounts can access collaborative recommendations for that profile. Each profile can be linked only once. New accounts without a linked profile start with content-based/interest-driven recommendations.
+- Usernames and PBKDF2-HMAC-SHA256 password hashes are stored in a local SQLite database; plaintext passwords are not stored.
+- Ratings, interests, and Watch Later selections are stored separately for each account in that SQLite database. The database is excluded from Git by `.gitignore`.
+- The included SQLite storage is intended for local/demo use. Streamlit Community Cloud local files are not a reliable persistent database; before public deployment, configure a managed persistent database so accounts and preferences survive restarts and app instances.
 - Talk cards use generated gradient artwork; they are not official TED thumbnails.
 
 ## Deployment
