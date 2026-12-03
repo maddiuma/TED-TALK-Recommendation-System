@@ -828,7 +828,7 @@ if nav == "Home":
                 feed_error = exc
                 results = model.talks.head(40).copy()
         else:
-            st.info("Your new account is not linked to a research profile. Collaborative recommendations will become available when sufficient shared interaction data is collected. Your For You feed already uses your own interests and ratings.")
+           
             results = model.talks.head(40).copy()
     st.caption(f"{len(results):,} talks to explore")
 elif nav == "Explore":
